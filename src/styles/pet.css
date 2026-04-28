@@ -1,0 +1,364 @@
+.pet-surface {
+  position: relative;
+  width: 230px;
+  height: 282px;
+  margin-top: 42px;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pet-surface:active,
+.pet-surface--dragging {
+  cursor: grabbing;
+}
+
+.pet-surface:focus-visible {
+  outline: 2px solid rgba(121, 95, 70, 0.55);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.pet-figure {
+  width: 220px;
+  height: 260px;
+  overflow: visible;
+  filter: drop-shadow(0 18px 22px rgba(50, 39, 33, 0.18));
+}
+
+.pet-float-layer {
+  transform-origin: 110px 150px;
+  animation: pet-float 4.8s ease-in-out infinite;
+}
+
+.pet-surface--talking .pet-float-layer {
+  animation-duration: 3.8s;
+}
+
+.pet-animation--dragging .pet-float-layer,
+.pet-animation--paused .pet-float-layer,
+.pet-animation--hidden .pet-float-layer,
+.pet-animation--sleeping .pet-float-layer {
+  animation-play-state: paused;
+}
+
+.pet-animation--paused *,
+.pet-animation--dragging * {
+  animation-play-state: paused !important;
+}
+
+.pet-animation--talking .pet-head {
+  transform-origin: 111px 118px;
+  animation: pet-talk-nod 2.2s ease-in-out infinite;
+}
+
+.pet-animation--thinking .pet-stars {
+  transform-origin: 110px 80px;
+  animation: pet-think-pulse 1.8s ease-in-out infinite;
+}
+
+.pet-animation--error .pet-head {
+  transform-origin: 111px 118px;
+  animation: pet-error-dip 700ms ease-out;
+}
+
+.pet-body {
+  transform-origin: 111px 180px;
+  animation: pet-breathe 5.2s ease-in-out infinite;
+}
+
+.pet-shadow ellipse {
+  fill: rgba(57, 48, 43, 0.18);
+  transform-origin: 111px 238px;
+  animation: pet-shadow-pulse 4.8s ease-in-out infinite;
+}
+
+.pet-coat {
+  fill: url("#coatGradient");
+  stroke: rgba(46, 61, 56, 0.42);
+  stroke-width: 3;
+}
+
+.pet-scarf {
+  fill: #c88478;
+  stroke: rgba(116, 68, 62, 0.36);
+  stroke-width: 3;
+}
+
+.pet-shirt {
+  fill: #e7dfc9;
+  stroke: rgba(116, 101, 76, 0.28);
+  stroke-width: 3;
+}
+
+.pet-neck,
+.pet-face {
+  fill: #f0c7ad;
+}
+
+.pet-face {
+  stroke: rgba(103, 74, 61, 0.24);
+  stroke-width: 3;
+}
+
+.pet-hair {
+  fill: url("#hairGradient");
+  stroke: rgba(31, 28, 27, 0.45);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pet-bang {
+  fill: none;
+  stroke: rgba(33, 29, 28, 0.62);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pet-face-lines {
+  fill: none;
+  stroke: #5b3f38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pet-eye {
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 6.4s infinite;
+}
+
+.pet-mouth {
+  stroke-width: 3;
+}
+
+.pet-blush {
+  fill: rgba(205, 116, 105, 0.28);
+  stroke: none;
+}
+
+.pet-arm {
+  fill: none;
+  stroke: #5f827a;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.pet-arm circle {
+  fill: #f0c7ad;
+  stroke: rgba(104, 75, 62, 0.24);
+  stroke-width: 2;
+}
+
+.pet-notebook rect {
+  fill: #ebe2cf;
+  stroke: rgba(98, 81, 60, 0.38);
+  stroke-width: 3;
+}
+
+.pet-notebook path {
+  fill: none;
+  stroke: rgba(88, 75, 61, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.pet-notebook .pet-notebook-spine {
+  stroke: rgba(174, 117, 80, 0.54);
+  stroke-width: 3;
+}
+
+.pet-star {
+  fill: #e3bd62;
+  stroke: rgba(117, 91, 43, 0.25);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-twinkle 3.8s ease-in-out infinite;
+}
+
+.pet-star--two {
+  animation-delay: 1.4s;
+}
+
+.pet-dot {
+  fill: #9b8bb0;
+  opacity: 0.72;
+}
+
+.pet-stones {
+  fill: #847c70;
+  opacity: 0.82;
+}
+
+.pet-state-mark {
+  fill: #9b8bb0;
+  opacity: 0.88;
+  animation: pet-thinking-dots 1.2s ease-in-out infinite;
+}
+
+.pet-state-text {
+  fill: rgba(74, 65, 59, 0.68);
+  font-family:
+    ui-serif,
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    serif;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  width: 74px;
+  height: 15px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.drag-hint__stone {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  border-radius: 999px;
+  background: rgba(85, 79, 70, 0.38);
+}
+
+.drag-hint__stone--one {
+  left: 4px;
+  width: 18px;
+  height: 9px;
+}
+
+.drag-hint__stone--two {
+  left: 25px;
+  width: 27px;
+  height: 12px;
+  background: rgba(86, 107, 98, 0.36);
+}
+
+.drag-hint__stone--three {
+  right: 4px;
+  width: 17px;
+  height: 8px;
+}
+
+@keyframes pet-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pet-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012, 0.992);
+  }
+}
+
+@keyframes pet-shadow-pulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.74;
+  }
+}
+
+@keyframes pet-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes pet-twinkle {
+  0%,
+  100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.62;
+  }
+  50% {
+    transform: scale(1.08) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pet-talk-nod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(1px);
+  }
+}
+
+@keyframes pet-think-pulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pet-thinking-dots {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes pet-error-dip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(6px) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-float-layer,
+  .pet-body,
+  .pet-shadow ellipse,
+  .pet-eye,
+  .pet-star,
+  .pet-head,
+  .pet-stars,
+  .pet-state-mark {
+    animation: none;
+  }
+}

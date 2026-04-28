@@ -1,0 +1,58 @@
+.mood-actions,
+.mood-input {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.mood-chip,
+.mood-input__send {
+  min-width: 48px;
+  height: 28px;
+  border: 1px solid rgba(96, 83, 68, 0.22);
+  border-radius: 999px;
+  background: rgba(246, 237, 222, 0.72);
+  color: rgba(56, 48, 42, 0.86);
+  box-shadow: 0 7px 16px rgba(78, 61, 47, 0.1);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.mood-chip--quiet {
+  background: rgba(231, 223, 207, 0.58);
+}
+
+.mood-chip:disabled,
+.mood-input__send:disabled,
+.mood-input__field:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mood-input {
+  width: calc(100% - 32px);
+  justify-content: center;
+}
+
+.mood-input__field {
+  width: min(190px, 100%);
+  height: 30px;
+  box-sizing: border-box;
+  border: 1px solid rgba(96, 83, 68, 0.22);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: rgba(249, 242, 231, 0.82);
+  color: #3c332d;
+  outline: none;
+  box-shadow: 0 7px 16px rgba(78, 61, 47, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.mood-input__field:focus {
+  border-color: rgba(115, 93, 70, 0.48);
+}

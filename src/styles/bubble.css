@@ -1,0 +1,47 @@
+.speech-bubble {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  z-index: 2;
+  width: min(222px, calc(100% - 28px));
+  min-height: 24px;
+  box-sizing: border-box;
+  padding: 10px 14px 11px;
+  border: 1px solid rgba(121, 96, 70, 0.22);
+  border-radius: 18px;
+  background: rgba(248, 241, 229, 0.84);
+  box-shadow:
+    0 10px 24px rgba(79, 63, 51, 0.14),
+    inset 0 1px 0 rgba(255, 252, 246, 0.35);
+  color: #3c332d;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px) scale(0.98);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid rgba(121, 96, 70, 0.18);
+  border-bottom: 1px solid rgba(121, 96, 70, 0.18);
+  background: rgba(248, 241, 229, 0.84);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.speech-bubble--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}

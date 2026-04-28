@@ -1,6 +1,6 @@
 # Tomorin Companion
 
-一个 Tauri v2 + React + TypeScript 桌宠项目，当前版本为 V0.4-alpha。
+一个 Tauri v2 + React + TypeScript 桌宠项目，当前版本为 V0.4-beta。
 
 项目气质来自“安静、诗意、内向、陪伴感”。所有视觉、短句和交互文案都是原创占位，不复刻任何官方角色。当前桌宠形象仍沿用 V0.1 的 CSS/SVG 占位角色，后续可替换为 PNG 序列帧、spritesheet、Live2D 或 Spine 渲染器。
 
@@ -115,6 +115,15 @@ cargo check
 - API 错误会进入 `error` 状态并显示本地错误短句
 - 请求只发送用户主动输入的文字，不读取屏幕、不上传文件、不上传系统信息
 
+### V0.4-beta 稳定化
+
+- 修复点击和拖拽冲突
+- 真实 provider 请求增加约 20 秒 timeout
+- 设置文件损坏或字段缺失时回退默认设置
+- 设置保存使用临时文件替换，降低半写入风险
+- Rust 端减少 panic 风险，错误尽量返回 `Result`
+- 补充开源仓库文档、MIT License、CI 和 Release notes
+
 ## AI 配置
 
 打开托盘菜单里的 Settings，填写 provider、model、base URL 和 API key。
@@ -130,7 +139,7 @@ cargo check
 
 真实 provider 共用同一套 companion prompt：短句、克制、原创，不模仿官方台词或歌词，不提供医疗、法律、金融等专业判断。
 
-## V0.4-alpha 验收清单
+## V0.4-beta 验收清单
 
 | 项目 | 预期结果 |
 | --- | --- |
@@ -164,7 +173,7 @@ cargo check
 
 ### 为什么真实 API 不返回？
 
-检查 Settings 里的 Enable AI、Provider、API Key、Model 和 Base URL。没有 API key 时会自动回退 mock。网络错误、模型名错误、额度不足或 provider 返回非预期结构时，会显示错误或本地错误短句。V0.4-alpha 使用普通非 streaming 请求，超时约 20 秒。
+检查 Settings 里的 Enable AI、Provider、API Key、Model 和 Base URL。没有 API key 时会自动回退 mock。网络错误、模型名错误、额度不足或 provider 返回非预期结构时，会显示错误或本地错误短句。V0.4-beta 使用普通非 streaming 请求，超时约 20 秒。
 
 ### 为什么关闭窗口后应用还在运行？
 
@@ -244,6 +253,8 @@ tomorin-companion/
 
 ## 后续路线
 
+完整计划见 [ROADMAP.md](ROADMAP.md)。
+
 | 版本 | 内容 |
 | --- | --- |
 | V0.5 | 情绪日记 |
@@ -252,3 +263,11 @@ tomorin-companion/
 | V0.8 | Live2D 或 Spine 可选渲染器 |
 | V0.9 | 更安全的 API key 存储 |
 | V1.0 | 打包发布 |
+
+## 版本记录
+
+见 [CHANGELOG.md](CHANGELOG.md)。
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

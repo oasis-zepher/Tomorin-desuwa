@@ -4,12 +4,26 @@ pub mod settings;
 pub mod tray;
 
 use tauri::Manager;
+use tauri_plugin_window_state::StateFlags;
+
+const WINDOW_STATE_FLAGS: StateFlags = StateFlags::from_bits_retain(
+    StateFlags::SIZE.bits()
+        | StateFlags::POSITION.bits()
+        | StateFlags::MAXIMIZED.bits()
+        | StateFlags::DECORATIONS.bits()
+        | StateFlags::FULLSCREEN.bits(),
+);
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let result = tauri::Builder::default()
         .manage(tray::TrayRuntimeState::default())
-        .plugin(tauri_plugin_window_state::Builder::new().build())
+        .plugin(
+            tauri_plugin_window_state::Builder::new()
+                .skip_initial_state("settings")
+                .with_state_flags(WINDOW_STATE_FLAGS)
+                .build(),
+        )
         .setup(|app| {
             tray::setup_tray(app)?;
             Ok(())

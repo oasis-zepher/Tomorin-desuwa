@@ -6,6 +6,8 @@ All notable changes to Tomorin Companion are documented here.
 
 Stability pass for daily trial use.
 
+- Completed GPT/OpenAI, Gemini, and DeepSeek request wiring with provider defaults.
+- Added provider response parsing and readable provider error messages.
 - Fixed click and drag conflict on the pet surface.
 - Kept click behavior limited to real clicks; drag no longer triggers speech bubbles.
 - Added timeout handling for real AI provider requests.

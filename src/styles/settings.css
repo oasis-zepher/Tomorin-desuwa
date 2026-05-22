@@ -1,9 +1,12 @@
 .settings-page {
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
   box-sizing: border-box;
   display: grid;
   place-items: start center;
-  padding: 28px;
+  padding: 22px 28px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background:
     linear-gradient(180deg, rgba(246, 242, 232, 0.98), rgba(232, 228, 215, 0.98)),
     #ece7d8;
@@ -16,6 +19,7 @@
 
 .settings-panel {
   width: min(100%, 424px);
+  padding-bottom: 22px;
 }
 
 .settings-header {
@@ -23,7 +27,7 @@
   align-items: start;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .settings-kicker {
@@ -48,12 +52,12 @@
 
 .settings-grid {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .settings-row {
   display: grid;
-  gap: 7px;
+  gap: 6px;
   color: rgba(54, 47, 41, 0.86);
   font-size: 13px;
 }
@@ -85,7 +89,14 @@
 .settings-actions {
   display: flex;
   gap: 10px;
-  margin-top: 22px;
+  position: sticky;
+  bottom: -1px;
+  z-index: 2;
+  margin-top: 18px;
+  padding: 10px 0 4px;
+  background:
+    linear-gradient(180deg, rgba(239, 235, 224, 0), rgba(239, 235, 224, 0.96) 30%),
+    rgba(239, 235, 224, 0.96);
 }
 
 .settings-primary,
@@ -109,10 +120,27 @@
 
 .settings-result {
   min-height: 50px;
-  margin-top: 16px;
+  margin-top: 12px;
   color: rgba(48, 42, 37, 0.78);
   font-size: 13px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-height: 620px) {
+  .settings-page {
+    padding-top: 18px;
+  }
+
+  .settings-header h1 {
+    font-size: 24px;
+  }
+
+  .settings-row input:not([type="checkbox"]),
+  .settings-row select {
+    height: 34px;
+  }
 }
 
 .settings-result p {

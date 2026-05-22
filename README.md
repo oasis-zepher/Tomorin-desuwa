@@ -130,14 +130,14 @@ cargo check
 
 设置会保存到系统 app config 目录，不会写入项目源码目录。不要把 API key 写进源码、README、commit 或日志。
 
-| Provider | 默认 endpoint / base URL | 说明 |
-| --- | --- | --- |
-| mock | 本地短句 | 默认启用，无需 key |
-| openai | `https://api.openai.com/v1/responses` | 使用 Responses API |
-| gemini | `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` | 使用 `x-goog-api-key` |
-| deepseek | `https://api.deepseek.com/chat/completions` | 使用非 streaming chat completions |
+| Provider | 默认模型 | 默认 endpoint / base URL | 说明 |
+| --- | --- | --- | --- |
+| mock | `mock-local` | 本地短句 | 默认启用，无需 key |
+| GPT / OpenAI | `gpt-5.5` | `https://api.openai.com/v1/responses` | 使用 Responses API |
+| Gemini | `gemini-2.5-flash` | `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` | 使用 `x-goog-api-key` |
+| DeepSeek | `deepseek-v4-flash` | `https://api.deepseek.com/chat/completions` | 使用非 streaming chat completions |
 
-真实 provider 共用同一套 companion prompt：短句、克制、原创，不模仿官方台词或歌词，不提供医疗、法律、金融等专业判断。
+真实 provider 共用同一套 companion prompt：短句、克制、原创，不模仿官方台词或歌词，不提供医疗、法律、金融等专业判断。切换 provider 时 Settings 会自动填入对应默认模型；Base URL 留空时使用上表默认 endpoint。
 
 ## V0.4-beta 验收清单
 

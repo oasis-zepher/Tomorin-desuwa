@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { getProviderDefaults } from "../ai/providerDefaults";
 import type { AIProvider, CompanionReply, ReplyStyle } from "../ai/types";
 import { defaultSettings } from "../settings/defaultSettings";
 import type { AppSettings } from "../settings/settingsTypes";
@@ -16,19 +17,7 @@ export function SettingsPanel() {
   const [isTesting, setIsTesting] = useState(false);
 
   const ai = settings.ai;
-  const modelPlaceholder = useMemo(() => {
-    switch (ai.provider) {
-      case "openai":
-        return "gpt-4.1-mini";
-      case "gemini":
-        return "gemini-1.5-flash";
-      case "deepseek":
-        return "deepseek-chat";
-      case "mock":
-      default:
-        return "mock-local";
-    }
-  }, [ai.provider]);
+  const providerDefaults = useMemo(() => getProviderDefaults(ai.provider), [ai.provider]);
 
   const updateAI = (patch: Partial<AppSettings["ai"]>) => {
     setSettings({
@@ -39,6 +28,16 @@ export function SettingsPanel() {
       },
     });
     setSaveMessage(null);
+  };
+
+  const handleProviderChange = (provider: AIProvider) => {
+    const defaults = getProviderDefaults(provider);
+    updateAI({
+      provider,
+      model: defaults.model,
+      baseUrl: defaults.baseUrl,
+      apiKey: provider === "mock" ? "" : ai.apiKey,
+    });
   };
 
   const handleSave = async () => {
@@ -68,7 +67,10 @@ export function SettingsPanel() {
           provider: ai.provider,
           model: ai.model,
         },
-        settings: ai,
+        settings: {
+          ...ai,
+          enableAI: ai.provider === "mock" ? ai.enableAI : true,
+        },
       });
       const fallbackNote =
         ai.provider !== "mock" && reply.provider === "mock" ? "缺少可用 API key，已使用 mock 回复。\n" : "";
@@ -105,10 +107,10 @@ export function SettingsPanel() {
 
           <label className="settings-row">
             <span>Provider</span>
-            <select value={ai.provider} onChange={(event) => updateAI({ provider: event.target.value as AIProvider })}>
+            <select value={ai.provider} onChange={(event) => handleProviderChange(event.target.value as AIProvider)}>
               {providers.map((provider) => (
                 <option key={provider} value={provider}>
-                  {provider}
+                  {getProviderDefaults(provider).label}
                 </option>
               ))}
             </select>
@@ -120,7 +122,7 @@ export function SettingsPanel() {
               type="password"
               value={ai.apiKey}
               autoComplete="off"
-              placeholder={ai.provider === "mock" ? "mock 不需要 key" : "保存在本机配置文件"}
+              placeholder={providerDefaults.apiKeyPlaceholder}
               onChange={(event) => updateAI({ apiKey: event.target.value })}
             />
           </label>
@@ -129,7 +131,7 @@ export function SettingsPanel() {
             <span>Model</span>
             <input
               value={ai.model}
-              placeholder={modelPlaceholder}
+              placeholder={providerDefaults.model}
               onChange={(event) => updateAI({ model: event.target.value })}
             />
           </label>
